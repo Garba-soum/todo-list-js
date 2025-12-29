@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js" defer></script>
+  </head>
+  
+  <body>
+    <h1>Ma liste de tâches</h1>
+
+    <form id="task-form">     
+      <input 
+        type="text"
+        id="task-input"
+        placeholder="Ajouter une tâche..."
+        autocomplete="off"
+      />   
+      <button type="submit">Ajouter</button>
+    </form>
+
+
+    <ul id="task-list"> 
+      <!-- Les tâches seront ajoutées ici -->
+    </ul>
+  </body>
+</html>
