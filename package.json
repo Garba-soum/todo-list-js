@@ -1,0 +1,24 @@
+{
+  "name": "gestiontaches",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Garba-soum/todo-list-js.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Garba-soum/todo-list-js/issues"
+  },
+  "homepage": "https://github.com/Garba-soum/todo-list-js#readme",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
