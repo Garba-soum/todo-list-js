@@ -1,0 +1,8 @@
+# Dépendances Node
+node_modules/
+
+# Fichiers générés par TypeScript
+dist/
+
+# Fichiers VS Code (optionnel)
+.vscode/

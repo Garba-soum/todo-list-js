@@ -1,6 +1,8 @@
-const taskList = document.getElementById("task-list");
+const taskList = document.getElementById("task-list") as HTMLUListElement | null;
 
-export function addTaskToDOM(taskText) {
+export function addTaskToDOM(taskText: string): void {
+  if (!taskList) return;
+
   const li = document.createElement("li");
   const span = document.createElement("span");
   const deleteBtn = document.createElement("button");
@@ -16,29 +18,30 @@ export function addTaskToDOM(taskText) {
 
   li.appendChild(span);
   li.appendChild(deleteBtn);
+
   taskList.appendChild(li);
 }
 
-export function saveTasks() {
-  const tasks = [];
-  const spans = document.querySelectorAll("#task-list li span");
+export function saveTasks(): void {
+  const tasks: string[] = [];
+  const spans = document.querySelectorAll<HTMLSpanElement>("#task-list li span");
 
   for (let i = 0; i < spans.length; i++) {
-    tasks.push(spans[i].textContent);
+    tasks.push(spans[i].textContent ?? "");
   }
 
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-export function loadTasks() {
+export function loadTasks(): void {
   const saved = localStorage.getItem("tasks");
-  const tasks = saved ? JSON.parse(saved) : [];
+  const tasks: string[] = saved ? (JSON.parse(saved) as string[]) : [];
 
   for (let i = 0; i < tasks.length; i++) {
     addTaskToDOM(tasks[i]);
   }
 }
 
-export function hasSavedTasks() {
+export function hasSavedTasks(): boolean {
   return localStorage.getItem("tasks") !== null;
 }
